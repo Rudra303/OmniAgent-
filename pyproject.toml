@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "omniagent"
+version = "0.1.0"
+description = "OmniAgent - Continuous optimization for AI agents through intelligent observability and automated prompt evolution"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+authors = [
+    {name = "Madhur Prashant"}
+]
+keywords = ["ai", "agents", "langchain", "observability", "omniagent", "multi-agent", "optimization"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "bedrock-agentcore>=1.0.6",
+    "boto3>=1.40.67",
+    "ddtrace>=2.0.0",
+    "deepagents>=0.2.5",
+    "fastapi>=0.115.0",
+    "httpx>=0.28.1",
+    "langchain",
+    "langchain-aws>=1.0.0",
+    "langchain-mcp-adapters>=0.1.13",
+    "langfuse>=3.9.3",
+    "langgraph-checkpoint-aws>=1.0.1",
+    "mlflow[mcp]>=3.5.1",
+    "python-dotenv>=1.2.1",
+    "pyyaml>=6.0.0",
+    "requests>=2.32.0",
+    "tavily>=1.1.0",
+    "transformers>=4.30.0",
+    "uvicorn>=0.32.0",
+    "warrant-lite>=1.0.1",
+    "zmq>=0.0.0",
+]
+
+[project.scripts]
+omniagent = "omniagent.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Rudra303/OmniAgent"
+Documentation = "https://github.com/Rudra303/OmniAgent#readme"
+Repository = "https://github.com/Rudra303/OmniAgent"
+Issues = "https://github.com/Rudra303/OmniAgent/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/omniagent"]
